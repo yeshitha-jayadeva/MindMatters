@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Core Interface v2.0 | 3D Diagnostic Environment</title>
+    <meta name="description" content="An advanced cybernetic 3D neural visualization interface connecting physical biosensors to high-fidelity WebGL brain models.">
+   
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- External Script Dependencies (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <!-- Loading Screen Overlay -->
+    <div id="loader-overlay">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SYNAPSE DATA STREAM INITIALIZING...</div>
+    </div>
+
+
+    <!-- Full Landing Page -->
+    <div id="landing-page">
+        <!-- Navigation -->
+        <nav class="lp-nav">
+            <div class="lp-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-stem);"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path></svg>
+                <div class="lp-logo-text">
+                    <strong>MindMatters</strong>
+                    <span>Understand. Learn. Grow.</span>
+                </div>
+            </div>
+            <div class="lp-nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#" id="tab-explore">Explore</a>
+                <a href="#section-learn">Learn</a>
+                <a href="#">Activities</a>
+                
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-dropdown-trigger">Learner Home ▾</a>
+                    <div class="nav-dropdown-menu">
+                        <button id="nav-btn-achievements">Achievements</button>
+                        <button id="nav-btn-progress">Learner Progress</button>
+                    </div>
+                </div>
+
+                <a href="#">About</a>
+            </div>
+            <div class="lp-nav-actions">
+                <div id="user-profile" class="user-profile-dropdown" style="display: none;">
+                    <div class="user-profile-trigger">
+                        <div id="nav-profile-icon" class="nav-avatar-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <span id="user-welcome"></span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="user-dropdown-menu">
+                        <button id="btn-settings">⚙️ Settings</button>
+                        <div class="dropdown-divider"></div>
+                        <button id="btn-signout" style="color: #ef4444;">🚪 Sign Out</button>
+                    </div>
+                </div>
+                <button id="btn-login" class="lp-btn-secondary" style="border: none; padding: 12px 16px;">Log In</button>
+                <button id="btn-get-started" class="lp-btn-primary">Get Started</button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="lp-hero">
+            <div class="lp-hero-content">
+                <span class="lp-kicker">DISCOVER THE POWER OF YOUR BRAIN</span>
+                <h1>Understand Your Brain.<br>Unlock Your Potential.</h1>
+                <p>Explore interactive 3D models, fun activities, and easy-to-understand lessons designed to help you learn how your brain works.</p>
+                <div class="lp-hero-buttons">
+                    <button id="btn-start-exploring" class="lp-btn-primary">Start Exploring &rarr;</button>
+                    <button class="lp-btn-secondary">How It Works <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></button>
+                </div>
+            </div>
+            <div class="lp-hero-image">
+                <img src="img/hero_brain.jpg" alt="3D Colored Brain">
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <section class="lp-features">
+            <div class="lp-feature-card">
+                <div class="lp-feature-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <div>
+                    <h3>3D Brain Models</h3>
+                    <p>Interact with detailed models and explore every part of the brain.</p>
+                </div>
+            </div>
+            <div class="lp-feature-card">
+                <div class="lp-feature-icon" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div>
+                    <h3>Easy Lessons</h3>
+                    <p>Learn with clear explanations and visuals that make complex topics simple.</p>
+                </div>
+            </div>
+            <div class="lp-feature-card">
+                <div class="lp-feature-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01"></path><path d="M17 12h.01"></path><path d="M7 12h.01"></path></svg>
+                </div>
+                <div>
+                    <h3>Interactive Activities</h3>
+                    <p>Play, quiz, and challenge yourself while building your brain knowledge.</p>
+                </div>
+            </div>
+            <div class="lp-feature-card">
+                <div class="lp-feature-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                <div>
+                    <h3>Track Progress</h3>
+                    <p>Earn badges, track your learning, and celebrate your growth.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section class="lp-learn" id="section-learn">
+            <div class="lp-learn-header">
+                <h2>How Your Brain Works</h2>
+                <p>A quick, simple guide to the four main lobes that act as the command center of your body.</p>
+            </div>
+            <div class="lp-learn-grid">
+                <div class="lp-learn-card">
+                    <div class="lp-learn-icon" style="background: rgba(244, 162, 97, 0.1); color: #F4A261;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </div>
+                    <h3>Frontal Lobe</h3>
+                    <p class="lp-learn-subtitle">"The Boss"</p>
+                    <p>Located at the front, this lobe handles planning, thinking, problem-solving, and your personality. It helps you make decisions.</p>
+                </div>
+                <div class="lp-learn-card">
+                    <div class="lp-learn-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5h0c-1.4 0-2.5-1.1-2.5-2.5V2"></path><path d="M8.5 2h7"></path><path d="M14.5 16h-5"></path></svg>
+                    </div>
+                    <h3>Parietal Lobe</h3>
+                    <p class="lp-learn-subtitle">"The Sensor"</p>
+                    <p>Sitting near the top and back, it processes sensory information like touch, temperature, and pain from the outside world.</p>
+                </div>
+                <div class="lp-learn-card">
+                    <div class="lp-learn-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <h3>Occipital Lobe</h3>
+                    <p class="lp-learn-subtitle">"The Visualizer"</p>
+                    <p>Located at the back of your brain, it turns light signals sent from your eyes through the optic nerve into the full-color pictures, shapes, and motion you see every day.</p>
+                </div>
+                <div class="lp-learn-card">
+                    <div class="lp-learn-icon" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                    </div>
+                    <h3>Temporal Lobe</h3>
+                    <p class="lp-learn-subtitle">"The Memory Maker"</p>
+                    <p>Found on the sides behind your ears, this area is responsible for hearing, learning languages, and storing long-term memories.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px; text-align: center; background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.05);">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 20px; background: rgba(99, 102, 241, 0.1); color: #6366f1; margin-bottom: 20px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <h3 style="font-size: 1.8rem; color: #1e1b4b; margin-bottom: 12px;">Test Your Knowledge</h3>
+                <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 30px auto; line-height: 1.6;">You've learned about the 4 main lobes. Are you ready to see what you remember? Take the adaptive quiz to earn XP and level up!</p>
+                <button class="lp-btn-primary btn-take-quiz" data-region="lobes" style="padding: 16px 32px; font-size: 1.1rem; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);">
+                    Start 4 Lobes Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- Explore & Facts Section -->
+        <section class="lp-explore-facts">
+            <div class="lp-explore-text">
+                <h2>Explore the Brain</h2>
+                <p>Click on any part of the brain to learn what it does and how it helps you every day.</p>
+                <button id="btn-explore-now" class="lp-btn-primary" style="margin-top: 10px;">Explore Now &rarr;</button>
+            </div>
+            
+            <div class="lp-explore-card">
+                <img src="img/blue_brain.jpg" alt="Hippocampus" class="lp-explore-img">
+                <div class="lp-explore-card-content">
+                    <span class="lp-kicker" style="color: #6366f1;">FEATURED PART</span>
+                    <h3>Hippocampus</h3>
+                    <p class="lp-subtitle">The Memory Center</p>
+                    <p>The hippocampus helps you form new memories and learn important things. It plays a big role in remembering places, events, and facts.</p>
+                    <a href="#" class="lp-link">Learn More &rarr;</a>
+                </div>
+            </div>
+
+            <div class="lp-fact-card">
+                <div class="lp-fact-header">
+                    <div class="lp-feature-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1; width: 32px; height: 32px; padding: 6px;"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path></svg></div>
+                    <span>Brain Fact</span>
+                </div>
+                <p>Your brain has about<br><strong style="font-size: 1.8rem; color: #6366f1;">86 billion</strong> neurons!</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px;">These tiny cells work together to help you think, feel, move, and do everything you love.</p>
+            </div>
+        </section>
+
+
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="auth-modal-overlay">
+            <div class="auth-modal-box">
+                <button id="close-auth-modal" class="auth-close-btn">&times;</button>
+                <h2 id="auth-modal-title">Welcome Back</h2>
+                <p id="auth-modal-desc">Enter your details to access your account.</p>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="input-group">
+                        <label for="login-username">Username or Email</label>
+                        <input type="text" id="login-username" placeholder="e.g. neuro_student" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="lp-btn-primary" style="width: 100%; margin-top: 10px;">Log In</button>
+                    
+                    <p class="auth-switch">Don't have an account? <a href="#" id="link-to-signup">Sign up here</a></p>
+                </form>
+
+                <!-- Sign Up Form (Hidden by default) -->
+                <form id="signup-form" class="auth-form" style="display: none;">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="signup-first">First Name</label>
+                            <input type="text" id="signup-first" placeholder="Jane" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-last">Last Name</label>
+                            <input type="text" id="signup-last" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <input type="tel" id="signup-phone" placeholder="(555) 123-4567" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                    </div>
+                    
+                    <button type="submit" class="lp-btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+                    
+                    <p class="auth-switch">Already have an account? <a href="#" id="link-to-login">Log in here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page (Hidden initially) -->
+    <div id="settings-page" style="display: none; opacity: 0; transition: opacity 0.4s ease; min-height: 100vh; width: 100%; position: absolute; top: 0; left: 0; z-index: 100; background: var(--bg-dark);">
+        <!-- Settings Header -->
+        <header class="settings-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(0,0,0,0.05); background: white;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button id="btn-back-dashboard" class="lp-btn-secondary" style="border: none; padding: 8px; border-radius: 50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+                <h2 style="color: #1e1b4b; font-size: 1.4rem;">Settings</h2>
+            </div>
+            <button id="btn-save-settings" class="lp-btn-primary" style="padding: 10px 20px;">Save Changes</button>
+        </header>
+
+        <!-- Settings Content -->
+        <div style="display: flex; max-width: 1200px; margin: 40px auto; padding: 0 40px; gap: 40px;">
+            <!-- Sidebar -->
+            <aside style="width: 250px; display: flex; flex-direction: column; gap: 8px;">
+                <button id="tab-account" class="settings-tab active">My Account</button>
+                <button id="tab-appearance" class="settings-tab">Appearance</button>
+                <button class="settings-tab">Notifications</button>
+                <button class="settings-tab">Privacy & Security</button>
+            </aside>
+            
+            <!-- Main Content Area -->
+            <main class="settings-main-area" style="flex: 1; background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.03); position: relative;">
+                
+                <!-- Locked Overlay for Settings -->
+                <div class="locked-overlay-view" id="settings-locked-overlay" style="display: none;">
+                    <div class="locked-message-box">
+                        <div class="locked-icon-large">🔒</div>
+                        <h3>Log in to customize</h3>
+                        <p>You must be logged in to access Appearance settings and upload a profile picture.</p>
+                    </div>
+                </div>
+
+                <!-- View: Account Profile -->
+                <div id="view-account">
+                    <h3 style="color: #1e1b4b; font-size: 1.4rem; margin-bottom: 24px;">Account Profile</h3>
+                    
+                    <div class="auth-form">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>First Name</label>
+                                <input type="text" id="settings-first" value="User">
+                            </div>
+                            <div class="input-group">
+                                <label>Last Name</label>
+                                <input type="text" value="Doe">
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-top: 16px;">
+                            <label>Email Address</label>
+                            <input type="email" id="settings-email" value="user@example.com">
+                        </div>
+                        
+                        <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.05); margin: 32px 0;">
+                        
+                        <h4 style="color: #1e1b4b; font-size: 1.1rem; margin-bottom: 16px;">Danger Zone</h4>
+                        <button class="lp-btn-secondary" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3); align-self: flex-start;">Delete Account</button>
+                    </div>
+                </div>
+
+                <!-- View: Appearance -->
+                <div id="view-appearance" style="display: none;">
+                    <h3 style="color: #1e1b4b; font-size: 1.4rem; margin-bottom: 8px;">Profile Picture</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem;">Choose a preset avatar or upload your own.</p>
+                    
+                    <div class="avatar-grid">
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-1" checked>
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">🧠</div>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-2">
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #dcfce7, #86efac);">👩‍🔬</div>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-3">
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #fee2e2, #fca5a5);">👨‍🚀</div>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-4">
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #fef3c7, #fde047);">🦉</div>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-5">
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #f3e8ff, #d8b4fe);">🦊</div>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="preset-6">
+                            <div class="avatar-preview" style="background: linear-gradient(135deg, #ffedd5, #fdba74);">🤖</div>
+                        </label>
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.05); margin: 32px 0;">
+                    
+                    <h4 style="color: #1e1b4b; font-size: 1.1rem; margin-bottom: 16px;">Upload Custom Picture</h4>
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <input type="file" id="upload-avatar" accept="image/*" style="display: none;">
+                        <label for="upload-avatar" class="lp-btn-secondary" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            Choose File
+                        </label>
+                        <span id="upload-file-name" style="color: var(--text-secondary); font-size: 0.9rem;">No file chosen</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Learner Home Page (Hidden initially) -->
+    <div id="learner-home-page" style="display: none; opacity: 0; transition: opacity 0.4s ease; min-height: 100vh; width: 100%; position: absolute; top: 0; left: 0; z-index: 100; background: var(--bg-dark);">
+        <!-- Header -->
+        <header class="settings-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(0,0,0,0.05); background: white;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button id="btn-back-from-learner" class="lp-btn-secondary" style="border: none; padding: 8px; border-radius: 50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+                <h2 style="color: #1e1b4b; font-size: 1.4rem;">Learner Home</h2>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div style="max-width: 1200px; margin: 40px auto; padding: 0 40px;">
+            
+            <!-- Main Content Area -->
+            <main style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.03);">
+                
+                <!-- View: Achievements -->
+                <div id="view-achievements" style="position: relative;">
+                    
+                    <!-- Locked Overlay for Achievements -->
+                    <div class="locked-overlay-view" id="achievements-locked-overlay" style="display: none;">
+                        <div class="locked-message-box">
+                            <div class="locked-icon-large">🔒</div>
+                            <h3>Log in to get started</h3>
+                            <p>You must be logged in to view your achievements and start earning badges.</p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <h2 style="font-size: 2.5rem; color: #1e1b4b; margin-bottom: 8px;">Trophy Room</h2>
+                        <p style="color: var(--text-secondary); font-size: 1.1rem;">A collection of your neuroanatomy mastery.</p>
+                    </div>
+                    
+                    <div class="badge-grid" id="badge-container">
+                        <!-- Badges will be dynamically injected here by Javascript -->
+                    </div>
+                </div>
+
+                <!-- View: Learner Progress -->
+                <div id="view-progress" style="display: none; position: relative;">
+                    
+                    <!-- Locked Overlay for Progress -->
+                    <div class="locked-overlay-view" id="progress-locked-overlay" style="display: none;">
+                        <div class="locked-message-box">
+                            <div class="locked-icon-large">🔒</div>
+                            <h3>Log in to see stats</h3>
+                            <p>You must be logged in to track your achievements and view your learning journey.</p>
+                        </div>
+                    </div>
+
+                    <div id="progress-content-area">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px;">
+                            <div>
+                                <h2 style="font-size: 2.2rem; color: #1e1b4b; margin-bottom: 4px;">My Learning Journey</h2>
+                                <p id="learner-welcome-text" style="color: var(--text-secondary); font-size: 1.05rem;">Welcome back! Track your progress below.</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-minimal">
+                            
+                            <!-- MAIN COLUMN -->
+                            <div class="dash-col-main">
+                                
+                                <!-- Hero Card: Level & XP -->
+                                <div class="dash-hero-card">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                        <span class="dash-level-badge" id="ui-level-badge">LEVEL 1: NOVICE</span>
+                                        <span class="dash-hero-percent" id="ui-xp-text">0 / 100 XP</span>
+                                    </div>
+                                    <h3 class="dash-hero-title" id="ui-level-title">Begin Your Journey</h3>
+                                    
+                                    <div class="dash-progress-track">
+                                        <div class="dash-progress-fill" id="ui-xp-bar" style="width: 0%; transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
+                                    </div>
+                                    
+                                    <!-- Minimal Timeline -->
+                                    <h4 class="dash-section-title">Milestones</h4>
+                                    <div class="dash-timeline">
+                                        <div class="timeline-dot active" id="dot-lvl1"></div>
+                                        <div class="timeline-line"></div>
+                                        <div class="timeline-dot" id="dot-lvl2"></div>
+                                        <div class="timeline-line"></div>
+                                        <div class="timeline-dot" id="dot-lvl3"></div>
+                                        <div class="timeline-line"></div>
+                                        <div class="timeline-dot" id="dot-lvl4"></div>
+                                        <div class="timeline-line"></div>
+                                        <div class="timeline-dot" id="dot-lvl5"></div>
+                                    </div>
+                                    <div class="dash-timeline-labels">
+                                        <span>Lvl 1</span>
+                                        <span>Lvl 2</span>
+                                        <span>Lvl 3</span>
+                                        <span>Lvl 4</span>
+                                        <span>Lvl 5</span>
+                                    </div>
+                                </div>
+
+                                <!-- Course Modules -->
+                                <div>
+                                    <h4 class="dash-section-title">Active Modules</h4>
+                                    <div class="dash-module-list">
+                                        <!-- Module 1 -->
+                                        <div class="dash-module-row">
+                                            <div class="module-icon">🚀</div>
+                                            <div class="module-info">
+                                                <h5>Neuroanatomy Fundamentals</h5>
+                                                <p>Learn the layout of the nervous system.</p>
+                                            </div>
+                                            <div class="module-progress">
+                                                <div class="module-progress-fill" style="width: 0%;"></div>
+                                            </div>
+                                            <span class="module-percent">0%</span>
+                                        </div>
+                                        <!-- Module 2 -->
+                                        <div class="dash-module-row">
+                                            <div class="module-icon">⚡</div>
+                                            <div class="module-info">
+                                                <h5>Synaptic Transmission</h5>
+                                                <p>Master neurons, action potentials, & signals.</p>
+                                            </div>
+                                            <div class="module-progress">
+                                                <div class="module-progress-fill" style="width: 0%;"></div>
+                                            </div>
+                                            <span class="module-percent">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- SIDE COLUMN -->
+                            <div class="dash-col-side">
+                                
+                                <!-- Level Progress Donut Chart -->
+                                <div class="dash-side-card">
+                                    <h4 class="dash-section-title" style="text-align: center;">Level Progress</h4>
+                                    <div class="dash-donut-container">
+                                        <div class="dash-donut-chart" id="ui-pie-chart">
+                                            <div class="dash-donut-inner">
+                                                <span class="donut-value" id="ui-pie-value">0%</span>
+                                                <span class="donut-label">Complete</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="dash-goal-text" id="ui-pie-text">Earn XP to hit your goal!</p>
+                                </div>
+                                
+                                <!-- Recent Activity Feed -->
+                                <div class="dash-side-card">
+                                    <h4 class="dash-section-title">Recent Activity</h4>
+                                    <ul class="dash-activity-list" id="ui-activity-feed">
+                                        <li>
+                                            <div class="activity-dot"></div>
+                                            <div>
+                                                <strong>Journey Started</strong>
+                                                <p>Welcome to the platform! Begin exploring to earn XP.</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Learning Path Page (Interactive Curriculum Roadmap) -->
+    <div id="learning-path-page" style="display: none; opacity: 0; transition: opacity 0.4s ease; min-height: 100vh; width: 100%; position: absolute; top: 0; left: 0; z-index: 90; background: #f8fafc;">
+        <!-- Header -->
+        <header class="settings-header" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; border-bottom: 1px solid rgba(0,0,0,0.06); background: white; position: sticky; top: 0; z-index: 20;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button id="btn-back-from-path" class="lp-btn-secondary" style="border: none; padding: 8px; border-radius: 50%; cursor: pointer;" title="Back to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <div>
+                    <h2 style="color: #1e1b4b; font-size: 1.35rem; font-weight: 700; margin: 0;">Neuroscience Learning Path</h2>
+                    <span style="font-size: 0.85rem; color: #64748b;">Gamified Interactive Curriculum</span>
+                </div>
+            </div>
+
+            <!-- Stats & Quick Actions -->
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="path-stat-chip" title="Daily Streak">
+                    <span style="font-size: 1.1rem;">🔥</span>
+                    <strong id="path-streak-text">0 Days</strong>
+                </div>
+                <div class="path-stat-chip" title="Total XP">
+                    <span style="font-size: 1.1rem;">⚡</span>
+                    <strong id="path-xp-text">0 XP</strong>
+                </div>
+                <div class="path-stat-chip" title="Current Level">
+                    <span style="font-size: 1.1rem;">🏆</span>
+                    <strong id="path-level-badge">Lvl 1</strong>
+                </div>
+                <button id="btn-open-3d-from-path" class="lp-btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 0.95rem; cursor: pointer;">
+                    <span>🧠</span> 3D Brain Sandbox
+                </button>
+            </div>
+        </header>
+
+        <!-- Path Body -->
+        <div style="max-width: 860px; margin: 40px auto 140px auto; padding: 0 24px; position: relative;">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <span class="lp-kicker" style="color: #6366f1;">INTERACTIVE SYLLABUS</span>
+                <h1 style="font-size: 2.3rem; color: #1e1b4b; margin: 8px 0 12px 0; font-weight: 800;">Master Your Brain</h1>
+                <p style="color: #64748b; font-size: 1.05rem; max-width: 580px; margin: 0 auto;">Choose a neural learning section below. Explore interactive lesson cards, inspect the 3D brain model, and ace quiz challenges!</p>
+            </div>
+
+            <!-- Learning Track Switcher (4 Sections: Lobes, Cerebellum, Brain Stem, Dual Hemispheres) -->
+            <div class="track-switcher-container">
+                <button class="track-btn active" data-track="lobes" onclick="switchLearningTrack('lobes')">
+                    <span class="track-icon">🧠</span>
+                    <div class="track-btn-info">
+                        <strong>1. The Four Lobes</strong>
+                        <span>Frontal, Parietal, Occipital, Temporal (4 Lessons)</span>
+                    </div>
+                </button>
+                <button class="track-btn" data-track="cerebellum" onclick="switchLearningTrack('cerebellum')">
+                    <span class="track-icon">⚖️</span>
+                    <div class="track-btn-info">
+                        <strong>2. Cerebellum</strong>
+                        <span>Balance, Muscle Memory, Coordination (3 Lessons)</span>
+                    </div>
+                </button>
+                <button class="track-btn" data-track="stem" onclick="switchLearningTrack('stem')">
+                    <span class="track-icon">⚡</span>
+                    <div class="track-btn-info">
+                        <strong>3. Brain Stem</strong>
+                        <span>Medulla Autopilot, Pons Reflexes, RAS (3 Lessons)</span>
+                    </div>
+                </button>
+                <button class="track-btn" data-track="hemispheres" onclick="switchLearningTrack('hemispheres')">
+                    <span class="track-icon">🌓</span>
+                    <div class="track-btn-info">
+                        <strong>4. Dual Hemispheres</strong>
+                        <span>Wiring, Specialization, Bridge (3 Lessons)</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Track Info Banner -->
+            <div id="track-header-banner" class="track-header-banner">
+                <span id="track-banner-tag" class="path-card-tag" style="background: rgba(99, 102, 241, 0.12); color: #6366f1;">Section 1 // The Four Lobes</span>
+                <h2 id="track-banner-title" style="color: #1e1b4b; font-size: 1.5rem; margin: 6px 0; font-weight: 800;">The Four Lobes: Command Centers</h2>
+                <p id="track-banner-desc" style="color: #64748b; font-size: 0.98rem; margin: 0; line-height: 1.5;">Master the 4 cerebral lobes: Frontal (CEO & Decisions), Parietal (Touch & Body GPS), Occipital (Vision & Optic Cable), and Temporal (Sound & Memory Vault) with interactive 3D models and quiz challenges!</p>
+            </div>
+
+            <!-- Vertical Winding Roadmap Container -->
+            <div class="path-roadmap-container">
+                <!-- Center Connecting SVG Line -->
+                <svg class="path-svg-line" viewBox="0 0 200 950" preserveAspectRatio="none">
+                    <path class="path-curve-bg" d="M 100,50 Q 150,130 100,210 Q 50,290 100,380 Q 150,470 100,560 Q 50,650 100,740 Q 150,830 100,920" />
+                </svg>
+
+                <div class="path-nodes-list" id="path-nodes-container">
+                    <!-- Roadmap nodes dynamically rendered based on track and real user progress -->
+                </div>
+                </div>
+
+                <!-- Floating 'Current step' Pill at Bottom (Matching uploaded screenshot) -->
+                <button id="btn-current-step" class="path-current-step-pill" onclick="scrollToCurrentStep()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                    <span>Current step</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D App Container (Hidden initially) -->
+    <div id="app-container" style="display: none; opacity: 0; transition: opacity 0.8s ease;">
+        <!-- 3D Canvas Viewport -->
+        <div id="canvas-container"></div>
+
+
+    <!-- 3D Hotspot Overlays (Projected in JS space) -->
+    <div id="hotspot-stem" class="hotspot-label interactive-hud" style="color: var(--accent-stem);">
+        <div class="hotspot-dot"></div>
+        <span>Brain Stem</span>
+    </div>
+
+
+    <div id="hotspot-cer" class="hotspot-label interactive-hud" style="color: var(--accent-cer);">
+        <div class="hotspot-dot"></div>
+        <span>Cerebellum</span>
+    </div>
+
+    <div id="hotspot-frontal" class="hotspot-label interactive-hud" style="color: var(--accent-frontal);">
+        <div class="hotspot-dot"></div>
+        <span>Frontal Lobe</span>
+    </div>
+
+    <div id="hotspot-parietal" class="hotspot-label interactive-hud" style="color: var(--accent-parietal);">
+        <div class="hotspot-dot"></div>
+        <span>Parietal Lobe</span>
+    </div>
+
+    <div id="hotspot-occipital" class="hotspot-label interactive-hud" style="color: var(--accent-occipital);">
+        <div class="hotspot-dot"></div>
+        <span>Occipital Lobe</span>
+    </div>
+
+    <div id="hotspot-temporal" class="hotspot-label interactive-hud" style="color: var(--accent-temporal);">
+        <div class="hotspot-dot"></div>
+        <span>Temporal Lobe</span>
+    </div>
+    <!-- Futuristic HUD Layer -->
+    <div id="ui-layer">
+       
+        <!-- Header Section -->
+        <header class="glass-panel interactive-hud">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <button id="btn-back-home" class="btn-back-home">&larr; Back to Home</button>
+                <button id="btn-back-to-path" class="btn-back-home btn-back-to-lessons" onclick="returnToLessonsFrom3D()" title="Return to Lessons">📚 Back to Lessons</button>
+                <div class="brand">
+                    <h1>Neural Core Interface</h1>
+                    <span>3D Telemetry Diagnostics // v2.0.4</span>
+                </div>
+            </div>
+           
+            <div class="system-status">
+                <div class="status-indicator">
+                    <div id="connection-dot" class="status-dot"></div>
+                    <span id="connection-text" class="status-text">CONNECTING...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Lesson 3D Mission Bar (Shown when exploring 3D model as part of a lesson) -->
+        <div id="lesson-3d-mission-bar" class="lesson-3d-mission-bar" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="mission-tag">🔬 LESSON 3D LAB</span>
+                <div>
+                    <strong id="lesson-3d-mission-title" style="color: white; font-size: 0.98rem;">Interactive 3D Brain Model</strong>
+                    <span id="lesson-3d-mission-subtitle" style="display: block; font-size: 0.8rem; color: #94a3b8;">🖱️ Click & drag to rotate 360° • 🔍 Scroll to zoom • 📍 Click pins</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="btn-back-to-lesson-alt" class="btn-back-3d-alt" onclick="returnToLessonsFrom3D()">
+                    &larr; Back to Lesson
+                </button>
+                <button id="btn-complete-3d-lesson" class="btn-complete-3d" onclick="complete3DLessonExploration()">
+                    ✅ Complete 3D Activity (+50 XP) & Return &rarr;
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Left Sidebar: Brain Dictionary -->
+        <aside class="dictionary-sidebar glass-panel interactive-hud">
+            <h2 class="sidebar-title">Brain Dictionary</h2>
+           
+            <div class="dictionary-list">
+                <div class="dictionary-item">
+                    <h4>Frontal Lobe</h4>
+                    <p>Handles planning, decision-making, and personality.</p>
+                </div>
+                <div class="dictionary-item">
+                    <h4>Parietal Lobe</h4>
+                    <p>Processes sensory information like touch and temperature.</p>
+                </div>
+                <div class="dictionary-item">
+                    <h4>Occipital Lobe</h4>
+                    <p>The visual processing center of the brain.</p>
+                </div>
+                <div class="dictionary-item">
+                    <h4>Temporal Lobe</h4>
+                    <p>Responsible for hearing, language, and memories.</p>
+                </div>
+                <div class="dictionary-item">
+                    <h4>Cerebellum</h4>
+                    <p>Coordinates balance, posture, and voluntary movements.</p>
+                </div>
+                <div class="dictionary-item">
+                    <h4>Brain Stem</h4>
+                    <p>Controls vital survival functions like heartbeat and breathing.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: auto; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.01); border: 1px dashed rgba(255,255,255,0.05);">
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; text-transform: uppercase; font-family: var(--font-mono);">
+                    💡 Use the buttons below or keyboard shortcuts to focus on specific regions.
+                </p>
+            </div>
+        </aside>
+
+
+        <!-- Right Sidebar: Facts Display Panel (Slides in on focus) -->
+        <aside class="facts-sidebar glass-panel interactive-hud">
+            <!-- General Brain Facts -->
+            <div id="general-panel" style="display: flex; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge" style="border-color: #6366f1; color: #6366f1;">Overview // Focus</span>
+                <h2 class="panel-title" style="color: #6366f1;">The Human Brain</h2>
+                <p class="panel-description">The command center of the human nervous system. It receives signals from the body's sensory organs and outputs information to the muscles.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #818cf8;">86 Billion Neurons</div>
+                        <div class="fact-text">The brain contains roughly 86 billion neurons, forming trillions of synaptic connections.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #818cf8;">High Energy Consumer</div>
+                        <div class="fact-text">Despite making up only 2% of the body's weight, the brain consumes about 20% of its energy.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #818cf8;">Fatty Tissue</div>
+                        <div class="fact-text">The brain is the fattiest organ in the body, consisting of nearly 60% fat, crucial for insulating neurons.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #818cf8;">Constant Adaptation</div>
+                        <div class="fact-text">Through a process called neuroplasticity, the brain constantly rewires itself based on new experiences and learning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brain Stem Facts -->
+            <div id="stem-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-stem">Segment A1 // Focus</span>
+                <h2 class="panel-title" style="color: var(--accent-stem);">Brain Stem</h2>
+                <p class="panel-description">Your Body's Life Engine. Located at the base of the skull, the brain stem connects your brain to the spinal cord and keeps your body alive 24/7 on autopilot.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-stem">Survival Autopilot</div>
+                        <div class="fact-text">Controls vital survival functions like heartbeat, breathing, and blood pressure automatically—even while you are fast asleep!</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-stem">The Neural Highway</div>
+                        <div class="fact-text">Acts as a two-way superhighway, routing movement commands down to your muscles and sending sensory alerts up to your brain.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-stem">Head & Neck Control</div>
+                        <div class="fact-text">10 of the 12 cranial nerves sprout here, controlling facial expressions, swallowing, blinking, and chewing.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-stem">Wake-Up Dimmer Switch</div>
+                        <div class="fact-text">Houses the Reticular Activating System (RAS), which wakes you up in the morning and filters out background noise in class.</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Cerebellum Facts -->
+            <div id="cer-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-cer">Segment A0 // Focus</span>
+                <h2 class="panel-title" style="color: var(--accent-cer);">Cerebellum</h2>
+                <p class="panel-description">The 'Little Brain'. Tucked beneath the back of the brain, the cerebellum acts like your body's sports coach, coordinating smooth movement, timing, and balance.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-cer">Smooth Movement Coach</div>
+                        <div class="fact-text">Times your muscle contractions down to the millisecond so complex actions like throwing a baseball or dancing look fluid rather than robotic.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-cer">Muscle Memory Vault</div>
+                        <div class="fact-text">Stores procedural muscle memories—skills you practice until you can do them without thinking, like riding a bike or typing on a keyboard.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-cer">Master of Balance</div>
+                        <div class="fact-text">Combines balance signals from fluid in your inner ears with what your eyes see to keep you standing upright and steady.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-cer">Mind & Rhythm Coordination</div>
+                        <div class="fact-text">Modern neuroscience shows it also coordinates rapid thinking, puzzle-solving, musical rhythm, and emotional timing!</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Frontal Lobe Facts -->
+            <div id="frontal-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-frontal">Segment // Frontal</span>
+                <h2 class="panel-title" style="color: var(--accent-frontal);">Frontal Lobe</h2>
+                <p class="panel-description">The Boss & Personality Center. Sitting right behind your forehead, the frontal lobe is the CEO of your brain, handling decisions, focus, and future planning.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-frontal">Executive Decisions & Goals</div>
+                        <div class="fact-text">Manages working memory, focus, self-control, and your unique personality traits.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-frontal">Motor Strip (Movement)</div>
+                        <div class="fact-text">Commands voluntary muscle movements throughout your body, from wiggling your toes to kicking a soccer ball.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-frontal">Speaking Words (Broca's Area)</div>
+                        <div class="fact-text">Houses Broca's area, which controls the vocal cords and mouth muscles to turn thoughts into spoken words.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parietal Lobe Facts -->
+            <div id="parietal-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-parietal">Segment // Parietal</span>
+                <h2 class="panel-title" style="color: var(--accent-parietal);">Parietal Lobe</h2>
+                <p class="panel-description">The Sensory Hub & Body GPS. Sitting near the top of your head, it decodes touch sensations and keeps constant track of where your body is in space.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-parietal">Touch & Sensation Headquarters</div>
+                        <div class="fact-text">Processes touch signals from millions of skin sensors, telling you whether an object is soft, sharp, freezing cold, or burning hot.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-parietal">Body GPS (Proprioception)</div>
+                        <div class="fact-text">Tracks the exact angle and position of your limbs in 3D space so you can touch your nose even in total darkness!</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-parietal">Eye-Hand Teamwork</div>
+                        <div class="fact-text">Combines visual cues with arm movements so you can catch a flying ball or write with a pencil cleanly.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Occipital Lobe Facts -->
+            <div id="occipital-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-occipital">Segment // Occipital</span>
+                <h2 class="panel-title" style="color: var(--accent-occipital);">Occipital Lobe</h2>
+                <p class="panel-description">Your Visual Movie Theater. Located at the very back of your head, it transforms raw light signals from your eyes into the colorful 3D world you experience!</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-occipital">Eye-to-Brain Connection</div>
+                        <div class="fact-text">Light strikes the retina at the back of your eye, converts into neural pulses, and races down the optic nerve (like an HDMI cable) to this lobe!</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-occipital">Visual Cortex Processing</div>
+                        <div class="fact-text">Translates raw light impulses into edges, colors, shapes, shadows, and motion so you recognize what is in front of you.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-occipital">What & Where Pathways</div>
+                        <div class="fact-text">Sends visual data forward to the temporal lobe to identify 'WHAT' an object is, and to the parietal lobe to track 'WHERE' it is moving.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temporal Lobe Facts -->
+            <div id="temporal-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge badge-temporal">Segment // Temporal</span>
+                <h2 class="panel-title" style="color: var(--accent-temporal);">Temporal Lobe</h2>
+                <p class="panel-description">The Memory Maker & Sound Studio. Found on both sides behind your ears, this area handles hearing, understanding language, and storing memories.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-temporal">Hearing & Musical Pitch</div>
+                        <div class="fact-text">Houses the primary auditory cortex to interpret sounds, speech, voices, and musical melodies.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-temporal">Memory & Emotion Vault</div>
+                        <div class="fact-text">Houses the hippocampus and amygdala, turning your daily experiences into long-term memories and processing feelings.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic fact-topic-temporal">Language Meaning (Wernicke's Area)</div>
+                        <div class="fact-text">Houses Wernicke's area, which decodes spoken speech so sentences make sense instead of sounding like alien gibberish!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Hemisphere Facts -->
+            <div id="left-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge" style="border-color: #00ffff; color: #00ffff;">Hemisphere // Left</span>
+                <h2 class="panel-title" style="color: #00ffff;">Left Hemisphere</h2>
+                <p class="panel-description">The logical and analytical center of the brain.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #a5f3fc;">Motor Control</div>
+                        <div class="fact-text">Controls the right side of the body.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #a5f3fc;">Specializations</div>
+                        <div class="fact-text">It is usually more active in language, speech, math, and logical reasoning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hemisphere Facts -->
+            <div id="right-panel" style="display: none; height: 100%; flex-direction: column;">
+                <span class="panel-header-badge" style="border-color: #00ffff; color: #00ffff;">Hemisphere // Right</span>
+                <h2 class="panel-title" style="color: #00ffff;">Right Hemisphere</h2>
+                <p class="panel-description">The creative and spatial center of the brain.</p>
+               
+                <div class="facts-list">
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #a5f3fc;">Motor Control</div>
+                        <div class="fact-text">Controls the left side of the body.</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-topic" style="color: #a5f3fc;">Specializations</div>
+                        <div class="fact-text">It is usually more active in spatial awareness, visual tasks, face recognition, and musical appreciation.</div>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Bottom Area: System Instructions & Simulation Buttons -->
+        <footer class="controls-bottom interactive-hud">
+            <div class="help-tips">
+                <p>🖱️ <strong>Left-Click + Drag</strong> to Orbit // <strong>Right-Click + Drag</strong> to Pan // <strong>Scroll</strong> to Zoom</p>
+                <p style="font-size: 0.85rem; max-width: 100%; margin-top: 5px;">
+                    ⌨️ Hotkeys: 
+                    <span class="keyboard-key">F</span> Frontal //
+                    <span class="keyboard-key">P</span> Parietal //
+                    <span class="keyboard-key">O</span> Occipital //
+                    <span class="keyboard-key">T</span> Temporal //
+                    <span class="keyboard-key">S</span> Stem // 
+                    <span class="keyboard-key">C</span> Cer // 
+                    <span class="keyboard-key">R</span> Reset
+                </p>
+            </div>
+           
+            <div class="sim-buttons" style="flex-wrap: wrap; justify-content: center; max-width: 800px; gap: 10px;">
+                <button class="sim-btn btn-frontal">Frontal Lobe</button>
+                <button class="sim-btn btn-parietal">Parietal Lobe</button>
+                <button class="sim-btn btn-occipital">Occipital Lobe</button>
+                <button class="sim-btn btn-temporal">Temporal Lobe</button>
+                <button class="sim-btn btn-stem">Brain Stem</button>
+                <button class="sim-btn btn-cer">Cerebellum</button>
+                <button class="sim-btn btn-reset" style="background: rgba(255, 255, 255, 0.1);">Reset View</button>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- Core App Logic -->
+    <script src="js/app.js"></script>
+    </div> <!-- End #app-container -->
+
+    <!-- Adaptive Quiz Modal (Hidden by default) -->
+    <div id="quiz-modal" class="auth-modal-overlay">
+        <div class="auth-modal-box" style="max-width: 500px; position: relative;">
+            <button id="close-quiz-modal" class="auth-close-btn">&times;</button>
+            
+            <!-- 1. Difficulty Selection Area -->
+            <div id="quiz-difficulty-area" style="display: block; text-align: center;">
+                <h2 style="color: #1e1b4b; margin-bottom: 8px;">Select Difficulty</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">Choose your challenge level.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="quiz-option-btn btn-diff-easy" onclick="loadQuizDifficulty('easy')">
+                        <span style="font-size: 1.5rem;">🟢</span>
+                        <div style="text-align: left;">
+                            <strong>Level 1: Elementary</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Basic facts and simple concepts. (+50 XP)</p>
+                        </div>
+                    </button>
+                    <button class="quiz-option-btn btn-diff-medium" onclick="loadQuizDifficulty('medium')">
+                        <span style="font-size: 1.5rem;">🟡</span>
+                        <div style="text-align: left;">
+                            <strong>Level 2: Middle School</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Standard neuroanatomy functions. (+100 XP)</p>
+                        </div>
+                    </button>
+                    <button class="quiz-option-btn btn-diff-hard" onclick="loadQuizDifficulty('hard')">
+                        <span style="font-size: 1.5rem;">🔴</span>
+                        <div style="text-align: left;">
+                            <strong>Level 3: High School</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Advanced terminology and systems. (+150 XP)</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Auth Intercept Area -->
+            <div id="quiz-auth-prompt" style="display: none; text-align: center;">
+                <h2 style="color: #1e1b4b; margin-bottom: 8px;">Save Your Progress!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">Log in to earn XP, level up, and unlock exclusive badges. Guests will not save any progress.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="lp-btn-primary" onclick="handleQuizAuth('login')" style="width: 100%; justify-content: center; text-align: center;">Log In / Sign Up</button>
+                    <button class="lp-btn-secondary" onclick="handleQuizAuth('guest')" style="width: 100%; justify-content: center; text-align: center;">Continue as Guest</button>
+                </div>
+            </div>
+
+            <!-- 2. Active Quiz Area -->
+            <div id="quiz-content-area" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <span id="quiz-region-badge" class="panel-header-badge" style="margin-bottom: 0;">Brain Stem Quiz</span>
+                    <span id="quiz-progress-text" style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">1 / 3</span>
+                </div>
+                
+                <h2 id="quiz-question-text" style="font-size: 1.3rem; color: #1e1b4b; margin-bottom: 24px; line-height: 1.4;">
+                    Question Text
+                </h2>
+                
+                <div id="quiz-options" style="display: flex; flex-direction: column; gap: 12px;">
+                    <!-- Options injected via JS -->
+                </div>
+                
+                <div id="quiz-feedback-area" style="display: none; margin-top: 24px; padding: 16px; border-radius: 12px; background: #f8fafc; border-left: 4px solid #10b981;">
+                    <h4 id="quiz-feedback-title" style="color: #10b981; margin-bottom: 6px; font-size: 1.1rem;">Correct!</h4>
+                    <p id="quiz-feedback-desc" style="color: #475569; font-size: 0.95rem; line-height: 1.5;">Explanation goes here.</p>
+                    <button id="btn-quiz-next" class="lp-btn-primary" style="margin-top: 16px; width: 100%;">Next Question</button>
+                </div>
+            </div>
+            
+            <!-- 3. Results Area -->
+            <div id="quiz-results-area" style="display: none; text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🎉</div>
+                <h2 style="color: #1e1b4b; margin-bottom: 8px;">Quiz Complete!</h2>
+                <p id="quiz-score-text" style="color: var(--text-secondary); margin-bottom: 24px;">You scored 3/3!</p>
+                <div id="quiz-xp-reward" style="background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 12px; border-radius: 8px; margin-bottom: 24px; font-weight: bold;">
+                    +100 XP Earned!
+                </div>
+                <button id="btn-quiz-finish" class="lp-btn-primary" style="width: 100%; margin-bottom: 12px;">Return to Explorer</button>
+                <button id="btn-quiz-progress" class="lp-btn-secondary" style="width: 100%; justify-content: center; text-align: center;">View My Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Lesson Hub Modal (Lesson Cards + 3D Lab + Quiz - NO GAME) -->
+    <div id="lesson-hub-modal" class="auth-modal-overlay">
+        <div class="lesson-hub-box">
+            <!-- Modal Header -->
+            <div class="lesson-hub-header">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <div id="hub-unit-icon" class="hub-icon-pill">🧠</div>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span id="hub-unit-badge" class="path-card-tag" style="margin-bottom: 0;">Unit 1</span>
+                            <span id="hub-unit-status" style="font-size: 0.8rem; font-weight: 600; color: #10b981;">• Completed</span>
+                        </div>
+                        <h2 id="hub-unit-title" style="color: #1e1b4b; font-size: 1.35rem; margin: 4px 0 0 0; font-weight: 700;">Unit Title</h2>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button id="btn-hub-jump-3d" class="lp-btn-secondary" style="padding: 8px 14px; font-size: 0.85rem; border-color: #6366f1; color: #6366f1; display: flex; align-items: center; gap: 6px; cursor: pointer;" title="Inspect this region in 3D">
+                        <span>🔬</span> View in 3D
+                    </button>
+                    <button id="close-lesson-hub-modal" class="auth-close-btn" style="position: static; font-size: 1.6rem; cursor: pointer;">&times;</button>
+                </div>
+            </div>
+
+            <!-- Hub Navigation Tabs: Step 1: Lesson Cards, Step 2: 3D Brain Lab, Step 3: Quiz Challenge (NO GAME) -->
+            <div class="lesson-hub-tabs">
+                <button class="hub-tab-btn active" data-tab="cards" id="hub-tab-btn-cards" onclick="switchHubTab('cards')">
+                    <span style="font-size: 1.1rem;">📖</span> Step 1: Lesson Cards
+                </button>
+                <button class="hub-tab-btn" data-tab="model3d" id="hub-tab-btn-model3d" onclick="switchHubTab('model3d')">
+                    <span style="font-size: 1.1rem;">🔬</span> Step 2: 3D Brain Lab
+                </button>
+                <button class="hub-tab-btn" data-tab="quiz" id="hub-tab-btn-quiz" onclick="switchHubTab('quiz')">
+                    <span style="font-size: 1.1rem;">❓</span> Step 3: Quiz Challenge
+                </button>
+            </div>
+
+            <!-- TAB 1: LESSON CARDS (EXACT GIZMO / QUIZLET STYLE MATCHING IMAGE 2) -->
+            <div id="hub-tab-cards" class="hub-tab-content active">
+                <!-- Top Status Bar (Skip Back, Keys, Hearts, Purple Bar, XP, Skip Forward) -->
+                <div class="gizmo-top-bar">
+                    <button class="gizmo-icon-btn gizmo-skip-prev" id="btn-card-prev" onclick="prevLessonCard()" title="Previous Card">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline><line x1="6" y1="6" x2="6" y2="18"></line></svg>
+                    </button>
+                    
+                    <div class="gizmo-status-pill">
+                        <div class="gizmo-stat-item" title="Keys unlocked">
+                            <span class="gizmo-stat-icon">🗝️</span>
+                            <strong id="gizmo-keys-count">13</strong>
+                        </div>
+                        <div class="gizmo-stat-item" title="Lives / Hearts">
+                            <span class="gizmo-stat-icon">❤️</span>
+                            <strong id="gizmo-hearts-count">10</strong>
+                        </div>
+                        
+                        <div class="gizmo-progress-track">
+                            <div class="gizmo-progress-fill" id="gizmo-progress-fill" style="width: 33%;">
+                                <span class="gizmo-progress-dot"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="gizmo-xp-chip">
+                            <strong id="gizmo-xp-badge">+ 0 XP</strong>
+                        </div>
+                    </div>
+                    
+                    <button class="gizmo-icon-btn gizmo-skip-next" id="btn-card-next-top" onclick="nextLessonCard()" title="Next Card">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline><line x1="18" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <!-- Card Number Counter -->
+                <div class="gizmo-card-counter">
+                    <span class="gizmo-card-layers-icon">⛁</span>
+                    <span id="gizmo-card-num-text">Card 1 / 3</span>
+                </div>
+
+                <!-- Prompt Question Card with Green Answer Chip & Options Menu -->
+                <div class="gizmo-prompt-card">
+                    <div class="gizmo-prompt-header">
+                        <span class="gizmo-prompt-q" id="gizmo-prompt-question">What is the main superpower of this brain region?</span>
+                        <button class="gizmo-menu-dots" title="Options">⋮</button>
+                    </div>
+                    <div class="gizmo-prompt-chip-wrap">
+                        <span class="gizmo-concept-chip" id="gizmo-concept-chip">Key Concept</span>
+                    </div>
+                </div>
+
+                <!-- Mascot Row (Gizmo Mascot Avatar + Name) -->
+                <div class="gizmo-mascot-row">
+                    <div class="gizmo-mascot-avatar">
+                        <span class="gizmo-avatar-img">🔮</span>
+                    </div>
+                    <strong class="gizmo-mascot-name">Gizmo</strong>
+                </div>
+
+                <!-- Mascot Conversational Text -->
+                <div class="gizmo-conversational-text" id="gizmo-conversational-text">
+                    Loading lesson explanation...
+                </div>
+
+                <!-- Concept Callout Box (Badge Icon + Term + Definition) -->
+                <div class="gizmo-callout-box" id="gizmo-callout-box">
+                    <div class="gizmo-callout-header">
+                        <span class="gizmo-callout-badge" id="gizmo-callout-badge">🧠</span>
+                        <strong id="gizmo-callout-term">Term Title</strong>
+                    </div>
+                    <p class="gizmo-callout-def" id="gizmo-callout-def">
+                        Definition text goes here.
+                    </p>
+                </div>
+
+                <!-- Word Breakdown / Etymology Text -->
+                <div class="gizmo-breakdown-text" id="gizmo-breakdown-text">
+                    Word breakdown goes here...
+                </div>
+
+                <!-- Everyday Middle-School Analogy / Clarification -->
+                <div class="gizmo-analogy-text" id="gizmo-analogy-text">
+                    Everyday example goes here...
+                </div>
+
+                <!-- Sticky Bottom Bar (Ok, I understand pill + Chat bubble) -->
+                <div class="gizmo-bottom-bar">
+                    <button class="gizmo-action-pill-btn" id="btn-gizmo-action" onclick="advanceGizmoCard()">
+                        <span class="gizmo-check-circle">✔</span> <span id="gizmo-action-label">Ok, I understand</span>
+                    </button>
+                    <button class="gizmo-chat-bubble-btn" title="Ask Gizmo a question" onclick="alert('💬 Gizmo says: You are doing great! Keep reading each card to unlock the 3D Brain Lab.')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 2: STEP 2: 3D BRAIN LAB (INTERACTIVE USER INTERFACE) -->
+            <div id="hub-tab-model3d" class="hub-tab-content">
+                <div class="hub-3d-lab-stage">
+                    <div class="hub-3d-preview-card">
+                        <div class="hub-3d-icon-halo">🧠</div>
+                        <h3 id="hub-3d-title" style="color: #1e1b4b; font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">
+                            Interactive 3D Brain Model Lab
+                        </h3>
+                        <p id="hub-3d-desc" style="color: #64748b; font-size: 0.96rem; max-width: 520px; margin: 0 auto 20px auto; line-height: 1.55;">
+                            Step into the 3D neural sandbox! Click into the brain model to rotate 360°, inspect sulci and gyri, and test interactive anatomical hotspots.
+                        </p>
+                        
+                        <!-- 3D Controls Feature Grid -->
+                        <div class="hub-3d-controls-grid">
+                            <div class="ctrl-pill">
+                                <span class="ctrl-icon">🔄</span>
+                                <div>
+                                    <strong>Click & Drag</strong>
+                                    <span>Rotate 360° in 3D</span>
+                                </div>
+                            </div>
+                            <div class="ctrl-pill">
+                                <span class="ctrl-icon">🔍</span>
+                                <div>
+                                    <strong>Scroll Wheel</strong>
+                                    <span>Zoom in / out</span>
+                                </div>
+                            </div>
+                            <div class="ctrl-pill">
+                                <span class="ctrl-icon">📍</span>
+                                <div>
+                                    <strong>Hotspot Pins</strong>
+                                    <span>Inspect neural regions</span>
+                                </div>
+                            </div>
+                            <div class="ctrl-pill">
+                                <span class="ctrl-icon">💡</span>
+                                <div>
+                                    <strong>Sensory Flares</strong>
+                                    <span>Real-time neural telemetry</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Launch Action & Quiz Forward Button -->
+                        <div style="margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                            <button id="btn-launch-3d-lab" class="lp-btn-primary" style="padding: 14px 32px; font-size: 1.05rem; box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35); cursor: pointer;" onclick="launch3DFromLesson()">
+                                🚀 Click to Enter & Move 3D Brain Model (+50 XP)
+                            </button>
+                            <button class="lp-btn-secondary" style="padding: 10px 24px; font-size: 0.95rem; border-color: #cbd5e1; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;" onclick="switchHubTab('quiz')">
+                                Skip to Quiz Challenge &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: STEP 3: QUIZ CHALLENGE (EXACT LAYOUT MATCHING IMAGE 3) -->
+            <div id="hub-tab-quiz" class="hub-tab-content">
+                <!-- Top Status Bar (Skip Back, Keys, Hearts, Purple Bar, XP, Skip Forward) -->
+                <div class="gizmo-top-bar" style="margin-bottom: 24px;">
+                    <button class="gizmo-icon-btn gizmo-skip-prev" id="btn-quiz-top-prev" onclick="switchHubTab('cards')" title="Back to Cards">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline><line x1="6" y1="6" x2="6" y2="18"></line></svg>
+                    </button>
+                    
+                    <div class="gizmo-status-pill">
+                        <div class="gizmo-stat-item" title="Keys unlocked">
+                            <span class="gizmo-stat-icon">🗝️</span>
+                            <strong id="quiz-keys-count">13</strong>
+                        </div>
+                        <div class="gizmo-stat-item" title="Lives / Hearts">
+                            <span class="gizmo-stat-icon">❤️</span>
+                            <strong id="quiz-hearts-count">10</strong>
+                        </div>
+                        
+                        <div class="gizmo-progress-track">
+                            <div class="gizmo-progress-fill" id="quiz-progress-fill" style="width: 33%;">
+                                <span class="gizmo-progress-dot"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="gizmo-xp-chip">
+                            <strong id="quiz-xp-badge">+ 0 XP</strong>
+                        </div>
+                    </div>
+                    
+                    <button class="gizmo-icon-btn gizmo-skip-next" id="btn-quiz-top-next" onclick="nextQuizQuestion()" title="Next Question">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline><line x1="18" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <!-- Active Question Container -->
+                <div id="hub-quiz-active-view">
+                    <!-- Question Card (Clean rounded card with top border/tag & dots) -->
+                    <div class="gizmo-quiz-question-card">
+                        <div class="gizmo-quiz-card-header">
+                            <span class="gizmo-quiz-tag" id="hub-quiz-q-tag">❔ Question 1</span>
+                            <button class="gizmo-menu-dots">…</button>
+                        </div>
+                        <h3 class="gizmo-quiz-question-title" id="hub-quiz-q-title">
+                            What is a synonym for memoir?
+                        </h3>
+                    </div>
+
+                    <!-- 4 Clean Rounded White Pill Options (Image 3 Style) -->
+                    <div class="gizmo-quiz-options-stack" id="hub-quiz-options-stack">
+                        <!-- Injected dynamically via JS: 4 clean rounded white pill buttons -->
+                    </div>
+
+                    <!-- Instant Feedback Bar -->
+                    <div id="hub-quiz-feedback" class="gizmo-quiz-feedback-box" style="display: none;">
+                        <div class="feedback-badge" id="hub-quiz-feedback-badge">✔ Correct!</div>
+                        <p class="feedback-text" id="hub-quiz-feedback-text">Explanation goes here.</p>
+                        <button class="lp-btn-primary" id="btn-hub-quiz-next" style="width: 100%; margin-top: 12px;" onclick="nextQuizQuestion()">
+                            Continue &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Results View -->
+                <div id="hub-quiz-results-view" style="display: none; text-align: center; padding: 24px 16px;">
+                    <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
+                    <h3 style="color: #1e1b4b; font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;">Quiz Mastered!</h3>
+                    <p id="hub-quiz-results-summary" style="color: #64748b; font-size: 1.05rem; margin-bottom: 20px;">
+                        You scored 3/3 and earned +100 XP!
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 14px; margin-bottom: 28px;">
+                        <div class="path-stat-chip" style="padding: 10px 18px;">
+                            <span>⚡</span> <strong id="hub-quiz-earned-xp">+100 XP</strong>
+                        </div>
+                        <div class="path-stat-chip" style="padding: 10px 18px;">
+                            <span>🗝️</span> <strong>+1 Key Unlocked</strong>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 380px; margin: 0 auto;">
+                        <button class="lp-btn-primary" style="padding: 14px; font-size: 1rem; justify-content: center;" onclick="completeUnitFromHub()">
+                            🚀 Complete Unit & Return to Path
+                        </button>
+                        <button class="lp-btn-secondary" style="padding: 12px; font-size: 0.95rem; justify-content: center;" onclick="retryHubQuiz()">
+                            🔄 Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Progress / Auth Prompt Modal for First Lesson Click -->
+    <div id="save-progress-modal" class="auth-modal-overlay">
+        <div class="auth-modal-box" style="max-width: 460px; text-align: center; padding: 36px 32px; border-radius: 24px;">
+            <button id="close-save-progress-modal" class="auth-close-btn" onclick="closeSaveProgressModal()">&times;</button>
+            <div style="font-size: 3.5rem; margin-bottom: 12px;">🌱</div>
+            <h2 style="color: #1e1b4b; font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;">Start Your Journey!</h2>
+            <p style="color: #64748b; font-size: 0.98rem; line-height: 1.5; margin-bottom: 24px;">
+                You're starting fresh at <strong>0%</strong>! Sign up or log in to track your streak, save your XP, and earn badges as you master each lobe.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="lp-btn-primary" onclick="handleSaveProgressAuth('login')" style="padding: 14px; font-size: 1rem; justify-content: center; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);">
+                    🔑 Log In / Sign Up to Save
+                </button>
+                <button class="lp-btn-secondary" onclick="handleSaveProgressAuth('guest')" style="padding: 12px; font-size: 0.95rem; justify-content: center; border-color: #cbd5e1; color: #64748b;">
+                    Continue as Guest (Don't Save)
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
